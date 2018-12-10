@@ -9,3 +9,16 @@ Interface/API provided for the Adapter:
 
 Interface/API provided for the Wire Protocol Layer
 - send(Packet p, String sender_ip, String receiver_ip)
+
+==================================================================
+
+Wireshark
+particular node & normal node -> packet no difference (time, packet, merge into normal, conceptually justify -> guarantee/proof)
+
+no specific target found -> random failure makes sense 
+
+compare eth with gfrr - breakdown
+
+tc -> 100ms 200ms
+
+analysis & detailed plan
