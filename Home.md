@@ -1,4 +1,4 @@
-# Hidden Geographical Fractal Ring
+# Hidden Geographical Fractal Ring (HGFR)
 
 ### Interface/API provided for the Adapter:
 - broadcast(Message m)
@@ -17,7 +17,7 @@
 3. Converge as **fast** as possible (route should be optimal & msg should have no redundancy); [efficiency]
 ---
 
-### Proof & Analysis of GFRR
+### Proof & Analysis of HGFR
 #### Hidden Pattern/Topology
 - [packet] send/out (behavior the same)
 - [packat] receive/in (contact node receive info from upper-layer ring and lower-layer ring, so send fake message to prev-contact nodes in upper/lower-layer rings)
@@ -26,10 +26,16 @@
 #### Reach sufficient # of nodes
 - hidden topology -> no specific target found -> random failure makes sense
 - fault ratio analysis
+    - each ring contains `r` nodes, and each ring elects `c` contact nodes;
+    - random failure: can resist `c/r` failures;
 
 #### Efficiency Analysis
 - message complexity
+    - Gossip: `O(Nm)`, where `m` is the routing table size;
+    - HGFR: `O(N)`;
 - time complexity (communication rounds)
+    - Gossip: `O(N/r*logr)`, where `r` is the number of nodes on the ring;
+    - HGFR: `O(logN)`;
 ---
 
 ### Evaluation
@@ -60,6 +66,7 @@ Fixed node number: # of messages sent / # of operations
 
 #### Fault-tolerance
 - Message Reachibility / Fault Ratio
+- Time (extra message complexity) / Fault Ratio
 
 #### Anonymity
 - Wireshark packet watching in an interval, compare particular node & normal node
