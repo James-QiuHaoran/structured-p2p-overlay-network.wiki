@@ -11,9 +11,9 @@
 ### Observation on P2P Network:
 1. Reach **all** nodes (sufficient amount of nodes); [fault-tolerance/robustness]
 2. Secure/address threat models; [security]
-    - transport **correct** message (immune to falsifing msg, addressed by SGX);
+    - transport **correct** message (immune to falsifying msg, addressed by SGX);
     - hide the topology (anonymity);
-    - malicious individuals, eclipse attack, sybil attack, ddos attack;
+    - malicious individuals (don't consider message changing on the wire), eclipse attack, Sybil attack, DDoS attack;
 3. Converge as **fast** as possible (route should be optimal & msg should have no redundancy); [efficiency]
 ---
 
@@ -27,7 +27,9 @@
 - hidden topology -> no specific target found -> random failure makes sense
 - fault ratio analysis
     - each ring contains `r` nodes, and each ring elects `c` contact nodes;
-    - random failure: can resist `c/r` failures;
+    - random failure: 
+        - ours: probabilitic reaching all remaining nodes with a sufficient probability;
+        - gossip: storge and communication overhead to reach all remaining nodes (with well connected graph);
 
 #### Efficiency Analysis
 - message complexity
@@ -47,6 +49,9 @@ Settings:
     - cities: 50~100ms (random)
     - district: 20~50ms (random)
     - within the same district: do not sleep;
+- ID -> id|district|city|country|continents
+- Solve docker problem: multi-swarm;
+- Blockchain workload generator (oringinal version);
 
 Comparison Targets:
 - Kademlia (how to compare? simulate encryption-decryption time)
