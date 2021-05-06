@@ -79,17 +79,3 @@ Fixed node number: # of messages sent / # of operations
 #### Maintainability
 - Node Loss Recovery Time / # of existing nodes
 - Node Join Boostrap Time / # of existing nodes
----
-
-### Paper Plan
-
-- abstract
-- chap 1: introduction
-- chap 2: background and motivation
-- chap 3: design
-- chap 4: proof & analysis
-- chap 5: implementation details
-- chap 6: evaluation
-- chap 7: related work
-- chap 8: conclusion
-- ack
